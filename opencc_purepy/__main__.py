@@ -170,7 +170,16 @@ def main():
                 " " + SLOTS_HELP
         ),
     )
-    parser_convert.add_argument("--in-enc", metavar="<encoding>", default="UTF-8", help="Input encoding")
+    parser_convert.add_argument(
+        "--in-enc",
+        metavar="<encoding>",
+        default="auto",
+        help="Input encoding (default: auto for files, UTF-8 for stdin)",
+    )
+    parser_convert.add_argument(
+        "-q", "--quiet", action="store_true",
+        help="Suppress detection and completion messages",
+    )
     parser_convert.add_argument("--out-enc", metavar="<encoding>", default="UTF-8", help="Output encoding")
     parser_convert.set_defaults(func=_run_convert)
 

@@ -192,7 +192,10 @@ Standard input and output are used when `-i` or `-o` is omitted:
 echo "汉字转换" | opencc-purepy convert -c s2t
 ```
 
-Use `--in-enc` and `--out-enc` for non-UTF-8 text files. DeTofu fallback can be enabled at a selected extension level,
+File input is auto-detected by default, and stdin defaults to UTF-8.
+Use `--in-enc` to specify the input encoding, `--out-enc` to set the output
+encoding, or `-q` to suppress detection and completion messages. DeTofu fallback can be enabled at a selected extension
+level,
 with an optional UTF-8 custom mapping file:
 
 ```sh
