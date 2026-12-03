@@ -9,7 +9,7 @@
 **opencc_purepy** is a **pure Python** implementation
 of [OpenCC (Open Chinese Convert)](https://github.com/BYVoid/OpenCC), supporting conversion between Simplified,
 Traditional, Hong Kong, Taiwan, Japanese Kanji, and Small Seal Script.
-It uses dictionary-based segmentation and mapping logic inspired by the original OpenCC.
+It uses dictionary-based segmentation and mapping logic inspired by the original `OpenCC`.
 
 ---
 
@@ -29,7 +29,7 @@ It uses dictionary-based segmentation and mapping logic inspired by the original
 
 ## 🌐 Live Demo
 
-Try **opencc_purepy** directly in your browser, powered by **Pyodide and WebAssembly**!
+Try **opencc_purepy** directly in your browser, powered by **`Pyodide and WebAssembly`**!
 
 **[Open the Live Demo: Opencc PurePy Web](https://laisuk.github.io/opencc_purepyweb/)**
 
@@ -46,7 +46,7 @@ The interactive demo includes:
 All conversions run **locally in your browser using Python on WebAssembly**. Your text and documents are not uploaded to
 a conversion server.
 
-**No installation or server backend required.** An internet connection is needed to download the Pyodide runtime and
+**No installation or server backend required.** An internet connection is needed to download the `Pyodide` runtime and
 dependencies during initialization.
 
 **Source code:** [opencc_purepyweb](https://github.com/laisuk/opencc_purepyweb)
@@ -239,9 +239,9 @@ opencc-purepy office -i example.docx -c s2t \
 opencc-purepy office -i sheet.xlsx -o result.xlsx -c s2tw --format xlsx
 ```
 
-Both `convert` and `office` apply the same order: optional compatibility normalization → OpenCC conversion (including
+Both `convert` and `office` apply the same order: optional compatibility normalization → `OpenCC` conversion (including
 `-p` punctuation mappings) → optional DeTofu. `-E` takes precedence over `-n`.
-`--detofu-file` requires `--detofu`; it supplies display fallbacks rather than OpenCC phrase mappings.
+`--detofu-file` requires `--detofu`; it supplies display fallbacks rather than `OpenCC` phrase mappings.
 
 When `-o` is omitted, `office` writes `<input-stem>_converted.<format>` beside the source. Use `--convert-filename`
 to apply the same text pipeline to the generated output stem. `--format` selects the input package format; it does
@@ -251,8 +251,8 @@ not convert between document formats. `--keep-font` preserves recognized font-fa
 
 ## 📚 Custom Dictionaries
 
-`opencc_purepy` follows the OpenCC lexicon structure. Custom entries are loaded through existing OpenCC dictionary
-slots, such as `DictSlot.STPhrases`, `DictSlot.TSPhrases`, `DictSlot.STPunctuations`, and other OpenCC slots. There is
+`opencc_purepy` follows the `OpenCC` lexicon structure. Custom entries are loaded through existing `OpenCC` dictionary
+slots, such as `DictSlot.STPhrases`, `DictSlot.TSPhrases`, `DictSlot.STPunctuations`, and other `OpenCC` slots. There is
 no generic `UserDict` slot.
 
 Dictionary slot mappings support both:
@@ -264,7 +264,7 @@ Dictionary slot mappings support both:
 
 ### Raw TXT dictionary loading: `OpenCC.from_dicts()`
 
-Use `OpenCC.from_dicts()` when you want to load OpenCC TXT dictionary files directly through
+Use `OpenCC.from_dicts()` when you want to load `OpenCC` TXT dictionary files directly through
 `DictionaryMaxlength.from_dicts()`. With `appends={...}`, it loads the base TXT dictionaries first, then custom entries.
 Duplicate keys use late-comer wins, so custom entries override built-in entries. This is recommended for most users.
 
@@ -325,7 +325,7 @@ Each `CustomDictSpec` is `slot, mode, path`:
 
 - `slot`: a `DictSlot`, such as `DictSlot.HKPhrasesRev`
 - `mode`: `"append"` or `"override"`
-- `path`: a UTF-8 OpenCC text dictionary file
+- `path`: a UTF-8 `OpenCC` text dictionary file
 
 Use `"append"` for user terms that should extend a built-in slot. Use `"override"` only when the file is a complete
 replacement for that slot.
@@ -441,7 +441,7 @@ or
 ### Tofu-risk / Extension Unicode fallback pairs
 
 Use `DictionaryMaxlength.with_custom_dicts()` for exact in-memory custom pairs when you need to patch tofu-risk
-characters or Extension Unicode mappings without restructuring the built-in OpenCC dictionaries.
+characters or Extension Unicode mappings without restructuring the built-in `OpenCC` dictionaries.
 
 This is useful for platforms where some CJK Extension characters may render as tofu boxes, or where you want to provide
 a temporary project-local fallback before the upstream dictionary data is updated.
@@ -485,7 +485,7 @@ at load time.
 
 ### Dictionary text format
 
-Custom dictionary files are UTF-8 text files in OpenCC lexicon format. Use one mapping per line:
+Custom dictionary files are UTF-8 text files in `OpenCC` lexicon format. Use one mapping per line:
 
 ```text
 # Custom company terms
@@ -497,7 +497,7 @@ Each entry uses the first two whitespace-separated columns as key and value. Add
 are ignored. Blank lines and lines whose first non-whitespace character is `#` are skipped; inline comments are
 not parsed specially. Duplicate keys use late-comer wins.
 
-Because file parsing follows OpenCC dictionary rules, leading spaces and embedded spaces in keys are not preserved. Use
+Because file parsing follows `OpenCC` dictionary rules, leading spaces and embedded spaces in keys are not preserved. Use
 `with_custom_dicts()` when the custom key itself contains spaces.
 
 ---
@@ -505,7 +505,7 @@ Because file parsing follows OpenCC dictionary rules, leading spaces and embedde
 ### Override mode
 
 Use `overrides={...}` to replace an entire dictionary slot. This is for advanced users who maintain a full replacement
-for a selected OpenCC dictionary slot.
+for a selected `OpenCC` dictionary slot.
 
 ```python
 from opencc_purepy import DictSlot, OpenCC
@@ -586,7 +586,7 @@ Forward regional variant phrase slots are applied before their character-level v
 | `DictSlot.TWVariantsPhrases` | `TWVariantsPhrases.txt` | Forward TW regional variants | Phrase-level TW variant mappings applied before `TWVariants.txt` |
 | `DictSlot.HKVariantsPhrases` | `HKVariantsPhrases.txt` | Forward HK regional variants | Phrase-level HK variant mappings applied before `HKVariants.txt` |
 
-Japanese Shinjitai slots follow the upstream OpenCC JP layout:
+Japanese Shinjitai slots follow the upstream `OpenCC` JP layout:
 
 | Slot                        | File                           | Purpose                                               |
 |-----------------------------|--------------------------------|-------------------------------------------------------|
@@ -628,8 +628,8 @@ cc = OpenCC(
 
 - Use `OpenCC.from_dict_files()` or CLI `-D/--custom-dict slot:mode:path` when you want packaged JSON dictionaries plus
   a few custom files.
-- Use `OpenCC.from_dicts()` when you want to load raw OpenCC TXT dictionary files or a custom TXT dictionary directory.
-- Use `overrides` when maintaining a full proprietary replacement of an OpenCC dictionary file.
+- Use `OpenCC.from_dicts()` when you want to load raw `OpenCC` TXT dictionary files or a custom TXT dictionary directory.
+- Use `overrides` when maintaining a full proprietary replacement of an `OpenCC` dictionary file.
 - Use `with_custom_dict_files()` to apply OpenCC-compatible text files to a private dictionary after loading it.
 - Use `with_custom_dicts()` for exact in-memory pairs, especially keys with leading or embedded spaces.
 - Use `dictgen` when you want to bake TXT dictionaries into JSON for reuse or faster loading.
@@ -642,7 +642,7 @@ cc = OpenCC(
 ## Unicode compatibility normalization
 
 `opencc_purepy` provides optional Unicode normalization helpers for text that contains CJK compatibility ideographs,
-legacy glyph forms, radicals, or other mapped allographs. These helpers are separate from normal OpenCC conversion:
+legacy glyph forms, radicals, or other mapped allographs. These helpers are separate from normal `OpenCC` conversion:
 they normalize Unicode forms without selecting a Simplified, Traditional, Taiwan, Hong Kong, or Japanese conversion
 configuration.
 
@@ -716,7 +716,7 @@ print(converted)
 # 听听奇美玉石瓶器音
 ```
 
-Normalization is intentionally explicit and is not automatically performed by `convert()`. This keeps normal OpenCC
+Normalization is intentionally explicit and is not automatically performed by `convert()`. This keeps normal `OpenCC`
 conversion behavior unchanged and lets applications choose the preprocessing appropriate for their input.
 
 When both Unicode normalization and DeTofu are needed, use the following processing order:
@@ -747,7 +747,7 @@ DeTofu replaces mapped tofu-risk rare CJK extension characters with display-comp
 on systems, browsers, e-book readers, document viewers, or mobile platforms where some non-BMP CJK extension characters
 may render as tofu boxes, missing glyphs, or empty boxes.
 
-DeTofu is a display-compatibility pass, not normal OpenCC dictionary conversion. It does not modify phrase matching,
+DeTofu is a display-compatibility pass, not normal `OpenCC` dictionary conversion. It does not modify phrase matching,
 regional variant selection, script detection, or punctuation conversion. If you use it with converted text, apply it
 after `convert(...)`.
 
@@ -885,7 +885,7 @@ keys or values are ignored.
   omitted. Advanced callers may inject a private or preloaded `DictionaryMaxlength` instance. Raises `ValueError` for
   unsupported configs.
 - `OpenCC.from_dicts(config="s2t", base_dir=None, paths=None, overrides=None, appends=None) -> OpenCC`  
-  Create a converter by loading raw OpenCC TXT dictionary files through `DictionaryMaxlength.from_dicts()`.
+  Create a converter by loading raw `OpenCC` TXT dictionary files through `DictionaryMaxlength.from_dicts()`.
 - `OpenCC.from_dict_files(config="s2t", specs=None) -> OpenCC`  
   Create a converter from packaged JSON dictionaries, then apply `CustomDictSpec(slot, mode, path)` custom file specs.
 - `set_config(config: Optional[Union[str, OpenccConfig]]) -> None`
@@ -1004,7 +1004,7 @@ keys or values are ignored.
 - Members include: `S2T`, `T2S`, `S2TW`, `TW2S`, `S2TWP`, `TW2SP`, `S2HK`, `HK2S`, `S2HKP`, `HK2SP`, `T2TW`,
   `TW2T`, `T2TWP`, `TW2TP`, `T2HK`, `HK2T`, `T2HKP`, `HK2TP`, `T2JP`, `JP2T`
 - `to_canonical_name() -> str`  
-  Return the lowercase OpenCC config string.
+  Return the lowercase `OpenCC` config string.
 - `parse(value: str) -> OpenccConfig`  
   Parse a config string into an enum value.
 

@@ -7,7 +7,7 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 
 ---
 
-## \[1.5.3] - Unreleased
+## \[1.5.3] - 2026-12-04
 
 ### Added
 
@@ -15,7 +15,7 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 
 ### Changed
 
-- Updated dictionary data.
+- Updated and refined dictionary data.
 
 ---
 
@@ -117,7 +117,7 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
     - `OpenCC.normalize_unicode_compat()` for additional Unicode CJK compatibility forms and allographs.
     - `OpenCC.normalize_compat_extended()` for combined extended and CJK compatibility normalization.
 - Added bundled Unicode compatibility mapping data for normalizing legacy, compatibility, radical, and mapped CJK
-  allograph forms before OpenCC conversion.
+  allograph forms before `OpenCC` conversion.
 - CLI: Added `-n/--norm-compat` and `-E/--norm-compat-extended` to normalize Unicode compatibility forms before text
   conversion; `-E` takes precedence when both options are specified.
 
@@ -196,7 +196,7 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 
 - Update dictionary data to reduce conversion ambiguity.
 - Optimized CLI subcommand `office`.
-- Refactored Japanese conversion dictionaries to follow the upstream OpenCC JP Shinjitai layout.
+- Refactored Japanese conversion dictionaries to follow the upstream `OpenCC` JP Shinjitai layout.
 - Replaced `JPVariants` / `JPVariantsRev` with `JPSCharacters` / `JPSCharactersRev` / `JPSPhrases`.
 - `t2jp` now uses `JPShinjitaiCharactersRev.txt`.
 - `jp2t` now uses `JPShinjitaiPhrases.txt` + `JPShinjitaiCharacters.txt`.
@@ -238,7 +238,7 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 - Added support for custom in-memory DeTofu fallback pairs.
 - Missing `HKPhrases.txt` / `HKPhrasesRev.txt` files are treated as empty dictionaries when loading from TXT dictionary
   directories for backward compatibility.
-- Added OpenCC convenience APIs:
+- Added `OpenCC` convenience APIs:
 
     - `OpenCC.detofu(...)`
     - `OpenCC.detofu_with_custom_file(...)`
@@ -265,7 +265,7 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 - Preserved existing reverse TW/HK regional variant behavior.
 - Updated and optimized dictionary data to reduce ambiguity.
 - Refactored `s2twp` from three conversion rounds to two rounds by combining Taiwan phrase and variant normalization
-  into a single round, matching upstream OpenCC behavior and improving conversion efficiency.
+  into a single round, matching upstream `OpenCC` behavior and improving conversion efficiency.
 - Removed obsolete Python 2.x and Python < 3.5 compatibility code paths.
 - Simplified typing imports and removed legacy typing fallback shims.
 - Removed obsolete punctuation conversion fallback logic for unsupported Python versions.
@@ -298,7 +298,7 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 ### Added
 
 - Added `StarterUnion` / `UnionCache` conversion pipeline for faster warm conversions.
-- Added `DictSlot` enum for strongly-typed OpenCC dictionary slot selection.
+- Added `DictSlot` enum for strongly-typed `OpenCC` dictionary slot selection.
 - Added `DictSlotLike` compatibility type for accepting both `DictSlot` and legacy `str` slot keys.
 - Added `st_punctuations` and `ts_punctuations` dictionary slots.
 - Added `DictSlot.ST_PUNCTUATIONS` and `DictSlot.TS_PUNCTUATIONS` for punctuation dictionary customization.
@@ -373,7 +373,7 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 
 ### Notes
 
-- Custom dictionaries follow the OpenCC lexicon structure and attach to existing slots such as `st_phrases` or
+- Custom dictionaries follow the `OpenCC` lexicon structure and attach to existing slots such as `st_phrases` or
   `ts_phrases`; this release does not introduce a generic `UserDict.txt` slot.
 - No breaking public API changes.
 
@@ -405,7 +405,7 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 
 ### Fixed
 
-- Included the bundled OpenCC dictionary license file in packaged data.
+- Included the bundled `OpenCC` dictionary license file in packaged data.
 
 ### Notes
 
@@ -509,6 +509,6 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 
 - Initial release of `opencc-purepy` on PyPI.
 - Pure Python OpenCC-compatible engine for Chinese text conversion.
-- Supported standard OpenCC configs:
+- Supported standard `OpenCC` configs:
     - `s2t`, `s2tw`, `s2twp`, `s2hk`, `t2s`, `tw2s`, `tw2sp`, `hk2s`, `jp2t`, `t2jp`
 - CLI tool: `python -m opencc_purepy` for simple command-line conversion.
