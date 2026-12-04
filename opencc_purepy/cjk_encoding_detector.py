@@ -14,6 +14,7 @@ Mozilla Universal Charset Detector. Preserve the corresponding upstream
 licensing notices when redistributing this port.
 """
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Optional
 
 MAX_HEURISTIC_SAMPLE_SIZE = 128 * 1024
@@ -274,14 +275,45 @@ class _JapaneseContextAnalysis:
         return (self.total_relations - self.relation_samples[0]) / self.total_relations
 
 
+_CP932_EXTENSION_LEAD = tuple(
+    value in (0x87, 0xED, 0xEE) or 0xF0 <= value <= 0xFC for value in range(256)
+)
+
+
+@lru_cache(maxsize=_CP932_EXTENSION_LEAD.count(True) * 256)
+def _is_assigned_cp932_extension(lead, trail):
+    if not 0x40 <= trail <= 0xFC or trail == 0x7F:
+        return False
+    try:
+        return len(bytes((lead, trail)).decode("cp932", errors="strict")) == 1
+    except UnicodeDecodeError:
+        return False
+
+
 def _probe_shift_jis(data, count):
     machine = _CodingStateMachine(
         SHIFT_JIS_CLASS_TABLE, 6, SHIFT_JIS_STATE_TABLE, SHIFT_JIS_CHAR_LEN_TABLE
     )
     distribution = _DistributionAnalysis(JIS_FREQUENT_BITS, 4368, 3.0, _get_shift_jis_order)
     context = _JapaneseContextAnalysis()
-    for i in range(count):
-        state = machine.next_state(data[i])
+    sample_clipped = count < len(data)
+    positions = iter(range(count))
+    for i in positions:
+        value = data[i]
+        if _CP932_EXTENSION_LEAD[value] and machine.current_state == STATE_START:
+            if i + 1 == count:
+                if not sample_clipped:
+                    return 0.01
+                break
+            if not _is_assigned_cp932_extension(value, data[i + 1]):
+                return 0.01
+
+            # Extensions are outside the JIS model and interrupt hiragana context.
+            context.handle_non_hiragana()
+            next(positions)
+            continue
+
+        state = machine.next_state(value)
         if state == STATE_ERROR:
             return 0.01
         if state == STATE_ITS_ME:
@@ -296,7 +328,7 @@ def _probe_shift_jis(data, count):
             distribution.handle_one_char(first, second)
         else:
             context.handle_non_hiragana()
-    if count == len(data) and machine.current_state not in (STATE_START, STATE_ITS_ME):
+    if not sample_clipped and machine.current_state not in (STATE_START, STATE_ITS_ME):
         return 0.01
     return max(context.get_confidence(), distribution.get_confidence())
 
