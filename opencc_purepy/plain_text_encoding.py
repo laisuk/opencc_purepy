@@ -30,10 +30,13 @@ def decode_plain_text(
     if detected is not None:
         if detected.encoding is None:
             if not preview:
-                raise UnicodeError("Could not determine the input encoding. Specify it with --in-enc <encoding>.")
+                raise UnicodeError(
+                    "Could not determine the input encoding. Specify it with --in-enc "
+                    "<encoding>.",
+                )
         else:
             encoding = {"big5": "cp950", "shift_jis": "cp932"}.get(
-                detected.encoding, detected.encoding
+                detected.encoding, detected.encoding,
             )
             # The utf-8-sig codec consumes the BOM itself.
             if encoding != "utf-8-sig":

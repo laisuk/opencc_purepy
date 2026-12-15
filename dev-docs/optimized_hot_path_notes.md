@@ -1,6 +1,6 @@
 # Integrated conversion optimization
 
-Production changes are in `opencc_purepy/core.py` and
+Production changes are in `../opencc_purepy/core.py` and
 `opencc_purepy/starter_union.py`.
 
 StarterUnion builds a private map of starting characters to descending distinct
@@ -25,7 +25,7 @@ The earlier experiment reports record measurements before this adapter cleanup.
 
 ## Final warm benchmarks
 
-The harness `benchmark_optimized_hot_path.py` compares the integrated converter
+The harness `../tests/benchmark_optimized_hot_path.py` compares the integrated converter
 against core.py from commit `5a6f35d34c25b2f126912deeb11496be598037e4`.
 It uses the same dictionaries, prewarms indexes, randomizes path order, and
 checks every result against the original output. The small sample uses 15
@@ -34,15 +34,15 @@ double-file cases use five. Multiprocessing includes Pool startup and payload
 serialization on every call. The benchmark's baseline module registration in
 spawned interpreters introduces some common harness startup work for both paths.
 
-| Case | Python 3.8 original / optimized, ms | Less time | Python 3.13 original / optimized, ms | Less time |
-| --- | ---: | ---: | ---: | ---: |
-| sample_hans.txt, 7,735 chars | 7.48 / 4.40 | 41.1% | 5.94 / 4.49 | 24.4% |
-| ChangFeng 100k prefix | 95.78 / 58.40 | 39.0% | 80.21 / 60.80 | 24.2% |
-| ChangFeng full file, serial | 1,050.75 / 667.76 | 36.4% | 889.43 / 716.91 | 19.4% |
-| ChangFeng full file, automatic multiprocessing | 599.72 / 506.12 | 15.6% | 562.04 / 521.24 | 7.3% |
-| ChangFeng doubled, 2,217,180 chars, automatic multiprocessing | 985.57 / 776.76 | 21.2% | 898.92 / 802.68 | 10.7% |
+| Case                                                          | Python 3.8 original / optimized, ms | Less time | Python 3.13 original / optimized, ms | Less time |
+|---------------------------------------------------------------|------------------------------------:|----------:|-------------------------------------:|----------:|
+| sample_hans.txt, 7,735 chars                                  |                         7.48 / 4.40 |     41.1% |                          5.94 / 4.49 |     24.4% |
+| ChangFeng 100k prefix                                         |                       95.78 / 58.40 |     39.0% |                        80.21 / 60.80 |     24.2% |
+| ChangFeng full file, serial                                   |                   1,050.75 / 667.76 |     36.4% |                      889.43 / 716.91 |     19.4% |
+| ChangFeng full file, automatic multiprocessing                |                     599.72 / 506.12 |     15.6% |                      562.04 / 521.24 |      7.3% |
+| ChangFeng doubled, 2,217,180 chars, automatic multiprocessing |                     985.57 / 776.76 |     21.2% |                      898.92 / 802.68 |     10.7% |
 
-The two raw runtime reports are `benchmark_optimized_hot_path_py38.json` and
+The two raw runtime reports are `../tests/benchmark_optimized_hot_path_py38.json` and
 `benchmark_optimized_hot_path_py313.json`. Earlier experiment harnesses remain
 anchored to the pre-refactor core so they still measure the original candidates.
 
@@ -60,7 +60,7 @@ shared integer objects, is 789,936 bytes (~771 KiB). Some referenced objects
 may already be shared, so this is not a measured RSS increase. The serialized
 union payload increases from roughly 1.57 MB to 1.64 MB (about 69 KB / 4.4%).
 The measured parallel improvements already include that extra payload cost.
-Raw index measurements are in `benchmark_hot_path_index_cost.json`.
+Raw index measurements are in `../tests/benchmark_hot_path_index_cost.json`.
 
 ## Validation
 

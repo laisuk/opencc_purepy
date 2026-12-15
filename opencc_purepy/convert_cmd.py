@@ -161,7 +161,7 @@ def main(args):
         if specs:
             custom_status = ",".join(
                 f"{spec.slot.name}:{spec.mode}"
-                for spec in specs
+                    for spec in specs
             )
             status += f", custom:{custom_status}"
 

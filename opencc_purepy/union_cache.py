@@ -67,23 +67,47 @@ class UnionCache:
         if key is UnionKey.S2T:
             return [get_slot("st_phrases"), get_slot("st_characters")]
         if key is UnionKey.S2T_PUNCT:
-            return [get_slot("st_phrases"), get_slot("st_characters"), get_slot("st_punctuations")]
+            return [
+                get_slot("st_phrases"),
+                get_slot("st_characters"),
+                get_slot("st_punctuations"),
+            ]
         if key is UnionKey.T2S:
             return [get_slot("ts_phrases"), get_slot("ts_characters")]
         if key is UnionKey.T2S_PUNCT:
-            return [get_slot("ts_phrases"), get_slot("ts_characters"), get_slot("ts_punctuations")]
+            return [
+                get_slot("ts_phrases"),
+                get_slot("ts_characters"),
+                get_slot("ts_punctuations"),
+            ]
         if key is UnionKey.TwVariantsPair:
             return [get_slot("tw_variants_phrases"), get_slot("tw_variants")]
         if key is UnionKey.TwTriple:
-            return [get_slot("tw_phrases"), get_slot("tw_variants_phrases"), get_slot("tw_variants")]
+            return [
+                get_slot("tw_phrases"),
+                get_slot("tw_variants_phrases"),
+                get_slot("tw_variants"),
+            ]
         if key is UnionKey.TwRevPair:
             return [get_slot("tw_variants_rev_phrases"), get_slot("tw_variants_rev")]
         if key is UnionKey.TwRevTriple:
-            return [get_slot("tw_phrases_rev"), get_slot("tw_variants_rev_phrases"), get_slot("tw_variants_rev")]
+            return [
+                get_slot("tw_phrases_rev"),
+                get_slot("tw_variants_rev_phrases"),
+                get_slot("tw_variants_rev"),
+            ]
         if key is UnionKey.HkTriple:
-            return [get_slot("hk_phrases"), get_slot("hk_variants_phrases"), get_slot("hk_variants")]
+            return [
+                get_slot("hk_phrases"),
+                get_slot("hk_variants_phrases"),
+                get_slot("hk_variants"),
+            ]
         if key is UnionKey.HkRevTriple:
-            return [get_slot("hk_phrases_rev"), get_slot("hk_variants_rev_phrases"), get_slot("hk_variants_rev")]
+            return [
+                get_slot("hk_phrases_rev"),
+                get_slot("hk_variants_rev_phrases"),
+                get_slot("hk_variants_rev"),
+            ]
         if key is UnionKey.HkVariantsPair:
             return [get_slot("hk_variants_phrases"), get_slot("hk_variants")]
         if key is UnionKey.HkRevPair:
