@@ -2,7 +2,7 @@ import os
 import re
 import sys
 from enum import Enum
-from typing import Dict, Iterable, List, Mapping, Optional, Tuple, Union
+from typing import AbstractSet, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
 from .utils import CustomDictSpec
 from .unicode_compat import (
@@ -1513,6 +1513,10 @@ def convert_union_ranges_indexed(
             for start, end in ranges
         )
 
+    prefixes = getattr(union, "_two_code_point_prefixes", None)
+    if prefixes is not None and type(text) is str and not text.isascii():
+        return _convert_union_ranges_with_prefixes(text, ranges, union, lengths, prefixes)
+
     get = union.merged_map.get
     length_get = lengths.get
     cap = union.cap
@@ -1530,6 +1534,60 @@ def convert_union_ranges_indexed(
             for length in length_get(starter, ()):
                 if length > remaining or (cap and length > cap):
                     continue
+                replacement = get(text[i:i + length])
+                if replacement is not None:
+                    append(replacement)
+                    i += length
+                    break
+            else:
+                append(starter)
+                i += 1
+    return "".join(out)
+
+
+def _convert_union_ranges_with_prefixes(
+        text: str,
+        ranges: Iterable[Tuple[int, int]],
+        union: StarterUnionLike,
+        lengths: Mapping[str, Sequence[int]],
+        prefixes: AbstractSet[str],
+) -> str:
+    """Reject impossible multi-code-point matches before probing the merged map."""
+    get = union.merged_map.get
+    length_get = lengths.get
+    cap = union.cap
+    out = []
+    append = out.append
+    n = len(text)
+    for start, end in ranges:
+        # Match the slicing semantics of the original range-group helper.
+        if start < 0 or end < 0 or end > n:
+            start, end, _ = slice(start, end).indices(n)
+        i = start
+        while i < end:
+            starter = text[i]
+            remaining = end - i
+            candidates = length_get(starter, ())
+            check_prefix = True
+            for length in candidates:
+                if length > remaining or (cap and length > cap):
+                    continue
+                if check_prefix and length >= 2:
+                    pair = text[i:i + 2]
+                    if pair not in prefixes:
+                        # Descending lengths leave only the optional singleton.
+                        replacement = get(starter) if candidates[-1] == 1 else None
+                        append(starter if replacement is None else replacement)
+                        i += 1
+                        break
+                    check_prefix = False
+                    if length == 2:
+                        replacement = get(pair)
+                        if replacement is not None:
+                            append(replacement)
+                            i += 2
+                            break
+                        continue
                 replacement = get(text[i:i + length])
                 if replacement is not None:
                     append(replacement)

@@ -41,6 +41,10 @@ class UnionCache:
             self._union_by_key[key] = union
         if indexed and not union.indexed:
             union.build_starter_index()
+            if key in (UnionKey.S2T, UnionKey.S2T_PUNCT):
+                union._two_code_point_prefixes = {
+                    word[:2] for word in union.merged_map if len(word) >= 2
+                }
         return union
 
     def get_merged_slot(self, key: UnionKey) -> DictSlot:

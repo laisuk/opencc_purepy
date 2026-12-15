@@ -19,6 +19,9 @@ class StarterUnion(StarterUnionLike):
     _starter_lengths: Optional[Dict[str, Sequence[int]]] = field(
         default=None, init=False, repr=False, compare=False
     )
+    _two_code_point_prefixes: Optional[Set[str]] = field(
+        default=None, init=False, repr=False, compare=False
+    )
 
     @staticmethod
     def merge_precedence(slots: Iterable[DictSlot]) -> "StarterUnion":

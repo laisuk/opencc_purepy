@@ -14,6 +14,9 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 - Update dictionary data.
 - Updated Unicode Compatibility mapping table.
 - CLI: optimized cjk encoding auto-detect.
+- Use an exact two-code-point prefix filter to skip impossible phrase probes in
+  S2T-family first rounds. See the [experiment report](dev-docs/second-scalar-gate-experiment.md)
+  for timing, memory, and multiprocessing results.
 
 ---
 

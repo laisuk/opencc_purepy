@@ -7,6 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from opencc_purepy.core import OpenCC, convert_range_group_union
+from opencc_purepy.dictionary_lib import DictionaryMaxlength
 from opencc_purepy.starter_union import StarterUnion
 
 
@@ -84,6 +85,34 @@ class TestIndexedHotPath(unittest.TestCase):
         # Older objects can arrive indexed without the new instance attribute.
         del restored._starter_lengths
         self.assertEqual(OpenCC.convert_union_indexed('汉字汉', restored), 'FIRST')
+
+    def test_prefix_filter_uses_the_effective_map_and_respects_range_ends(self):
+        dictionary = DictionaryMaxlength().with_custom_dicts(
+            overrides={
+                'st_phrases': {'甲乙丙': 'FIRST', '甲': '', 'ab': 'ASCII'},
+                'st_characters': {'甲乙丙': 'SECOND', '甲乙': 'PAIR', '乙\ud800': 'SURROGATE'},
+                'st_punctuations': {'!?': 'PUNCT'},
+                'tw_phrases': {'PAIR': 'ROUND2'},
+            },
+            appends={'st_characters': {'𠀀𠀁': 'ASTRAL'}},
+        )
+        cc = OpenCC(dictionary=dictionary)
+        text = '甲乙丙甲乙甲丁乙\ud800𠀀𠀁!?'
+        self.assertEqual(cc.s2t(text), 'FIRSTPAIR丁SURROGATEASTRAL!?')
+        self.assertEqual(cc.s2twp(text, True), 'FIRSTROUND2丁SURROGATEASTRALPUNCT')
+        self.assertEqual(cc.s2t('ab'), 'ASCII')
+
+        class StringSubclass(str):
+            def isascii(self):
+                raise AssertionError('Keep string subclasses on the existing path')
+
+        self.assertEqual(cc.s2t(StringSubclass('甲乙丙')), 'FIRST')
+        union = cc._get_dict_refs('s2t_punct').round_1
+        restored = pickle.loads(pickle.dumps(union))
+        self.assertIn('乙\ud800', restored._two_code_point_prefixes)
+        ranges = [(0, 1), (1, 3), (3, 5), (5, 7)]
+        self.assertEqual(convert_range_group_union(('甲乙丙甲乙!?', ranges, restored)),
+                         '乙丙PAIRPUNCT')
 
     def test_all_configs_and_punctuation_match_mask_path(self):
         text = (
