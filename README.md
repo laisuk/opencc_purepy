@@ -1056,7 +1056,12 @@ The processing order is:
 **Normalize → Convert → DeTofu**
 
 `keep_font=True` preserves recognized font-family attributes during document conversion. The helper returns
-`(success, message)` and handles package extraction, rebuilding, validation, and output publication.
+`(success, message)` and streams unchanged files and loads each selected UTF-8 fragment into memory.
+It checks the sibling temporary ZIP for CRC errors before publishing with `os.replace()`.
+`create_epub_zip_with_spec()` requires a destination outside the source tree.
+
+Converters must preserve each temporary font marker exactly once and in order within its fragment.
+A marker can still move to another location without changing that order.
 
 ---
 

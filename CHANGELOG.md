@@ -17,6 +17,9 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 - Use an exact two-code-point prefix filter to skip impossible phrase probes in
   S2T-family first rounds. See the [experiment report](dev-docs/second-scalar-gate-experiment.md)
   for timing, memory, and multiprocessing results.
+- Stream Office and EPUB entries and preserve processing errors during ZIP cleanup.
+- Validate temporary EPUB archives before replacement and reject source aliases.
+- Use per-document font markers and reject missing, repeated or reordered markers.
 
 ---
 
