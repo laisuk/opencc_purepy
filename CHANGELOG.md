@@ -13,6 +13,12 @@ the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format.
 
 - Updated dictionary data
 
+### Fixed
+
+- Fixed EPUB creation on Windows RAM disks where canonical path
+  resolution fails with WinError 1, while preserving filesystem
+  containment checks and transactional output guarantees.
+
 ---
 
 ## [1.5.4] - 2026-12-12
